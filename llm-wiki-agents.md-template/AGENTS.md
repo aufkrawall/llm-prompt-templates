@@ -25,6 +25,12 @@ Keep always-on rules here (commit gates, tool and platform precedence, stop cond
 - Update `llm-wiki/` only when durable project knowledge materially changes.
 - Maintain a root `CHANGELOG.md` using `llm-wiki/changelog-guidelines.md`: preserve an existing project changelog/equivalent, otherwise initialize the baseline changelog; honor an explicit repository policy or user decision not to maintain one. Record changelog-worthy task-owned changes in the current unreleased section before committing.
 
+## Shell and platform
+
+- Identify the execution environment once per session before running shell commands: Windows with PowerShell 7+ (`pwsh`), legacy Windows PowerShell 5.1, MSYS2/Git Bash/Cygwin, WSL2, native Linux, or macOS. Prefer what the harness declares; otherwise check cheaply (`$PSVersionTable.PSVersion`/`.PSEdition`; `uname -s`, `$MSYSTEM`, `$WSL_DISTRO_NAME`). Use that shell's syntax, quoting, and path format consistently.
+- On Windows, prefer `pwsh` 7+ for agent-run commands and do not fall back to `powershell.exe` 5.1 when `pwsh` exists. If only 5.1 is available, write 5.1-compatible commands (no `&&`/`||` chains, no ternary or null-coalescing operators, explicit `-Encoding` on file writes) instead of installing tools. Keep repository scripts compatible with the PowerShell version the project declares.
+- Do not pass large or multi-line content through the shell command line: harnesses, especially on native Windows and MSYS2/Git Bash, may silently truncate long commands (sometimes at only a few KB) or strip backslashes. Write files and multi-line scripts with the harness's file-write/edit tools, then run them with a short command. Prefer the edit tool over `sed -i` or inline regex replacements for backslash- or quote-heavy text, and verify the resulting file content.
+
 ## Secret leak prevention
 
 - Treat secret safety as a commit gate, not an optional security-audit task.
