@@ -46,6 +46,7 @@ Keep always-on rules here (commit gates, tool and platform precedence, stop cond
 - Avoid arbitrary sleeps, polling delays, retries, or other timing-sensitive workarounds unless timing is itself part of the required behavior; prefer deterministic designs when practical.
 - Preserve intended features, compatibility guarantees, performance characteristics, and public contracts unless the requested change intentionally alters them.
 - Keep behavioral diffs focused; do not mix unrelated formatting, generated churn, cleanup, or opportunistic refactors when they can be separated.
+- When designing new code, prefer deep modules: a small interface hiding substantial behavior, tested through that interface. Avoid pass-through layers and abstractions with only one implementation unless a second adapter (e.g. a test fake) actually exists. Apply this to new or explicitly requested refactoring work, not as a reason for unrequested restructuring.
 - Do not commit or expose credentials, private keys, tokens, user data, dumps, symbols, captures, or other sensitive artifacts.
 
 ## Tests and diagnostics

@@ -46,7 +46,7 @@ In short:
 | `common-tools/tool-paths.example.env` | Generic debugger/developer-tool path overrides shared by normal and security workflows. |
 | `security-audit-template/install-security-audit-tools.ps1` | Windows security-audit tool installer that reuses generic debug-tool discovery. |
 | `security-audit-template/install-security-audit-tools.sh` | Linux/macOS audit-tool detection/optional installation helper. |
-| `llm-wiki-agents.md-template/AGENTS.md` | Generic project-level coding-agent instruction baseline, including shell/platform detection and Windows command-line pitfalls. |
+| `llm-wiki-agents.md-template/AGENTS.md` | Generic project-level coding-agent instruction baseline, including shell/platform detection, Windows command-line pitfalls, and deep-module design guidance. |
 | `llm-wiki-agents.md-template/CHANGELOG.md` | Minimal root changelog baseline created by default when the target has no changelog/equivalent. |
 | `llm-wiki-agents.md-template/llm-wiki/debug-tools.md` | Generic project-local debugger/binary-tool inventory. |
 | `llm-wiki-agents.md-template/llm-wiki/changelog-guidelines.md` | Reusable changelog/release-note policy: default changelog creation, continuous unreleased updates, user-facing bold anchors, standard categories, and release-note parity. |
