@@ -63,6 +63,7 @@ Regression coverage and diagnosability are first-class deliverables, not optiona
 ## Test apps and computer use
 
 - Prefer scripted, API-, CLI-, or harness-driven verification, including scripted input and screenshots, over interactive computer use; computer use remains allowed when GUI interaction itself is what must be verified.
+- Keep agent runs and designed tests as headless and non-disruptive as possible without reducing test fidelity: prefer headless/offscreen modes, virtual displays, or windowless harnesses so agents do not spawn visible windows or steal desktop focus from the user. Use visible, headed windows only when real windowing, rendering, focus, DPI, or OS-level GUI interaction itself must be verified, and keep any unavoidable disruption brief.
 - Keep runs short and bounded: start with a brief duration, extend only when evidence requires it, give every started process an explicit stop condition, and never leave test apps running longer than needed.
 - Own the full lifecycle: shut down everything started, including child processes, when done or on failure, then confirm nothing lingers in the background.
 - Start interdependent apps in dependency order and let each signal readiness (open port, created file, health check, visible process state) before starting the next; use only a brief stagger when no such signal exists.
